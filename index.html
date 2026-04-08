@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pikachu Onet Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="screen-menu" class="screen active">
+            <h1 class="game-title">Pika Connect</h1>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <button id="btn-easy" class="btn primary-btn">DỄ (6x8)</button>
+                <button id="btn-normal" class="btn secondary-btn">TRUNG BÌNH (8x10)</button>
+                <button id="btn-hard" class="btn" style="background:var(--accent);color:#222;box-shadow:0 6px 20px rgba(255, 213, 0, 0.4)">KHÓ (10x14)</button>
+            </div>
+        </div>
+
+        <!-- Gameplay Screen -->
+        <div id="screen-game" class="screen hidden">
+            <div id="hud">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="label">LEVEL</span>
+                        <span id="level-val" class="val">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">SCORE</span>
+                        <span id="score-val" class="val">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">COMBO</span>
+                        <span id="combo-val" class="val">1x</span>
+                    </div>
+                </div>
+                <div class="timer-container">
+                    <div id="timer-bar"></div>
+                </div>
+                <div class="controls">
+                    <button id="btn-pause" class="btn icon-btn" title="Pause">⏸</button>
+                    <button id="btn-hint" class="btn icon-btn" title="Hint (3)">💡 <span class="badge" id="hint-count">3</span></button>
+                    <button id="btn-shuffle" class="btn icon-btn" title="Shuffle (3)">🔀 <span class="badge" id="shuffle-count">3</span></button>
+                </div>
+            </div>
+            
+            <div id="board-container">
+                <div id="board"></div>
+                <!-- SVG layer for path drawing -->
+                <svg id="path-layer"></svg>
+            </div>
+        </div>
+
+        <!-- Overlay / Game Over / Pause / Victory -->
+        <div id="overlay" class="overlay hidden">
+            <div class="modal">
+                <h2 id="modal-title">PAUSED</h2>
+                <p id="modal-desc">Take a break!</p>
+                <div class="modal-buttons">
+                    <button id="btn-resume" class="btn primary-btn">RESUME</button>
+                    <button id="btn-restart" class="btn secondary-btn">RESTART</button>
+                    <button id="btn-home" class="btn text-btn">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/pathfinding.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
